@@ -55,6 +55,9 @@ export function ProfilePage() {
     progress: await db.progress.toArray(),
     words: await db.words.count(),
     cards: await db.cards.toArray(),
+    workbookDone: await db.workbookAnswers
+      .filter((answer) => answer.review === 'done')
+      .count(),
   }));
   const stats = summarize(data?.attempts ?? []);
   const days = Array.from({ length: period }, (_, i) => {
@@ -86,8 +89,8 @@ export function ProfilePage() {
   }
   async function readBackup(file: File | undefined) {
     if (!file) return;
-    if (file.size > 5 * 1024 * 1024) {
-      notify('Максимальный размер копии — 5 МБ');
+    if (file.size > 25 * 1024 * 1024) {
+      notify('Максимальный размер копии — 25 МБ');
       return;
     }
     try {
@@ -340,8 +343,8 @@ export function ProfilePage() {
       <section className="card backup-card">
         <h3>Резервная копия</h3>
         <p>
-          Сохрани прогресс, ответы, словарь и историю повторений в JSON. Браузер
-          может очистить локальные данные.
+          Сохрани прогресс, ответы основного курса и Workbook, словарь и историю
+          повторений в JSON. Браузер может очистить локальные данные.
         </p>
         <div className="backup-actions">
           <button
@@ -405,8 +408,9 @@ export function ProfilePage() {
             </strong>
             <p>
               {backup.progress.length} записей прогресса · {backup.words.length}{' '}
-              слов · {backup.attempts.length} ответов. Восстановление заменит
-              текущие учебные данные на этом устройстве.
+              слов · {backup.attempts.length} ответов курса ·{' '}
+              {backup.workbookAnswers.length} ответов Workbook. Восстановление
+              заменит текущие учебные данные на этом устройстве.
             </p>
             <button
               className="button primary"
@@ -420,14 +424,20 @@ export function ProfilePage() {
             </button>
           </div>
         )}
+        <p className="small muted">
+          Workbook: проверено вами {data?.workbookDone ?? 0} блоков. Резервные
+          копии старой версии поддерживаются; в них нет ответов Workbook.
+        </p>
       </section>
       <section className="about-note">
         <strong>English Metro · 0.2.0</strong>
         <p>
           Независимый образовательный проект. Не связан с Oxford University
-          Press. Методический ориентир — English File Pre-intermediate Fourth
-          Edition. {course.lessons.length} оригинальная сессия в предварительной
-          версии. Достижение B2 потребует дальнейшей программы.
+          Press. Основной курс: {course.lessons.length} авторская сессия в
+          предварительной версии. Отдельный Workbook содержит задания из
+          предоставленного владельцем English File Pre-intermediate Fourth
+          Edition, с ответами для самопроверки. Достижение B2 потребует
+          дальнейшей программы.
         </p>
       </section>
     </>

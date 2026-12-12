@@ -1,6 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 import { z } from 'zod';
 import { type Word, wordSchema } from '../schemas/content';
+import { workbookAnswerSchema, type WorkbookAnswer } from '../schemas/workbook';
 import {
   type ReviewCard,
   type Rating,
@@ -41,6 +42,7 @@ export class MetroDB extends Dexie {
   words!: Table<PersonalWord, string>;
   cards!: Table<ReviewCard, string>;
   mistakes!: Table<Mistake, string>;
+  workbookAnswers!: Table<WorkbookAnswer, string>;
   constructor(name = 'english-metro') {
     super(name);
     this.version(1).stores({
@@ -49,6 +51,9 @@ export class MetroDB extends Dexie {
       words: 'id, category, addedAt',
       cards: 'id, due',
       mistakes: 'id, updatedAt',
+    });
+    this.version(2).stores({
+      workbookAnswers: 'id, sectionId, page, updatedAt',
     });
   }
 }
@@ -134,8 +139,9 @@ const cardSchema = z.object({
 });
 export const backupSchema = z.object({
   app: z.literal('english-metro'),
-  version: z.literal(1),
+  version: z.union([z.literal(1), z.literal(2)]),
   exportedAt: timestamp,
+  workbookAnswers: z.array(workbookAnswerSchema).max(10000).default([]),
   progress: z
     .array(
       z
@@ -187,6 +193,7 @@ export function parseBackup(input: unknown): Backup {
     words: backup.words.map((w) => w.id),
     cards: backup.cards.map((c) => c.id),
     mistakes: backup.mistakes.map((m) => m.id),
+    workbookAnswers: backup.workbookAnswers.map((answer) => answer.id),
   }))
     if (new Set(rows).size !== rows.length)
       throw new Error(`Повторяющиеся ID: ${name}`);
@@ -197,13 +204,14 @@ export function parseBackup(input: unknown): Backup {
 export async function exportBackup(database = db): Promise<Backup> {
   return database.transaction('r', database.tables, async () => ({
     app: 'english-metro',
-    version: 1,
+    version: 2,
     exportedAt: Date.now(),
     progress: await database.progress.toArray(),
     attempts: await database.attempts.toArray(),
     words: await database.words.toArray(),
     cards: await database.cards.toArray(),
     mistakes: await database.mistakes.toArray(),
+    workbookAnswers: await database.workbookAnswers.toArray(),
   }));
 }
 export async function restoreBackup(input: unknown, database = db) {
@@ -215,5 +223,6 @@ export async function restoreBackup(input: unknown, database = db) {
     await database.words.bulkPut(backup.words);
     await database.cards.bulkPut(backup.cards);
     await database.mistakes.bulkPut(backup.mistakes);
+    await database.workbookAnswers.bulkPut(backup.workbookAnswers);
   });
 }

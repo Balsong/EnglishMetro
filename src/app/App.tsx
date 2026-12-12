@@ -3,6 +3,8 @@ import {
   useEffect,
   useRef,
   useState,
+  lazy,
+  Suspense,
   type ErrorInfo,
   type ReactNode,
 } from 'react';
@@ -41,6 +43,11 @@ import { GrammarPage } from '../features/grammar/GrammarPage';
 import { OfflinePage } from '../features/offline/OfflinePage';
 import { notify } from './notifications';
 import { setTelegramBack } from '../integrations/telegram/adapter';
+const WorkbookPage = lazy(() =>
+  import('../features/workbook/WorkbookPage').then((module) => ({
+    default: module.WorkbookPage,
+  })),
+);
 const navigation = [
   { to: '/', label: 'Главная', icon: House },
   { to: '/course', label: 'Курс', icon: Map },
@@ -154,6 +161,10 @@ function AppShell() {
           ))}
         </nav>
         <div className="sidebar-bottom">
+          <Link to="/workbook" className="sidebar-utility">
+            <BookOpen size={18} />
+            Workbook · 12 Files
+          </Link>
           <Link to="/offline" className="sidebar-utility">
             <ArrowDownToLine size={18} />
             Офлайн-материалы
@@ -192,9 +203,11 @@ function AppShell() {
                       ?.label ??
                     (location.pathname === '/review'
                       ? 'Повторение'
-                      : location.pathname === '/grammar'
-                        ? 'Грамматика'
-                        : 'Офлайн'))}
+                      : location.pathname.startsWith('/workbook')
+                        ? 'Workbook'
+                        : location.pathname === '/grammar'
+                          ? 'Грамматика'
+                          : 'Офлайн'))}
               </strong>
             </span>
           </div>
@@ -218,28 +231,32 @@ function AppShell() {
           tabIndex={-1}
           className={`main-content ${lessonPage ? 'lesson-main' : ''}`}
         >
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/course" element={<CoursePage />} />
-            <Route path="/lesson/:id" element={<LessonPage />} />
-            <Route path="/quick" element={<LessonPage quick />} />
-            <Route path="/errors" element={<LessonPage errors />} />
-            <Route path="/vocabulary" element={<VocabularyPage />} />
-            <Route path="/practice" element={<PracticePage />} />
-            <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/review" element={<ReviewPage />} />
-            <Route path="/grammar" element={<GrammarPage />} />
-            <Route path="/offline" element={<OfflinePage />} />
-            <Route
-              path="*"
-              element={
-                <div className="empty-state">
-                  <h1>Такой остановки пока нет</h1>
-                  <Link to="/">Вернуться на главную</Link>
-                </div>
-              }
-            />
-          </Routes>
+          <Suspense fallback={<p role="status">Загружаем раздел…</p>}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/course" element={<CoursePage />} />
+              <Route path="/lesson/:id" element={<LessonPage />} />
+              <Route path="/quick" element={<LessonPage quick />} />
+              <Route path="/errors" element={<LessonPage errors />} />
+              <Route path="/vocabulary" element={<VocabularyPage />} />
+              <Route path="/practice" element={<PracticePage />} />
+              <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/review" element={<ReviewPage />} />
+              <Route path="/grammar" element={<GrammarPage />} />
+              <Route path="/offline" element={<OfflinePage />} />
+              <Route path="/workbook" element={<WorkbookPage />} />
+              <Route path="/workbook/:sectionId" element={<WorkbookPage />} />
+              <Route
+                path="*"
+                element={
+                  <div className="empty-state">
+                    <h1>Такой остановки пока нет</h1>
+                    <Link to="/">Вернуться на главную</Link>
+                  </div>
+                }
+              />
+            </Routes>
+          </Suspense>
         </main>
       </div>
       <nav className="bottom-nav" aria-label="Мобильная навигация">

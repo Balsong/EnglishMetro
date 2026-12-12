@@ -1,5 +1,6 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { validateCourse } from '../src/schemas/content';
+import { validateWorkbook } from '../src/schemas/workbook';
 const course = validateCourse(
   JSON.parse(readFileSync('content/mvp.json', 'utf8')),
 );
@@ -22,4 +23,13 @@ if (
   throw new Error('Public packs are out of date');
 console.log(
   `Valid: ${course.lessons.length} lessons, ${course.lessons.flatMap((l) => l.exercises).length} exercises, ${course.words.length} words. Language review is separate.`,
+);
+const workbook = validateWorkbook(
+  JSON.parse(readFileSync('content/workbook/catalog.json', 'utf8')),
+);
+for (const page of workbook.pages)
+  if (!existsSync(`public/${page.image}`))
+    throw new Error(`Missing workbook page: ${page.number}`);
+console.log(
+  `Workbook: ${workbook.pages.length} pages, ${workbook.sections.filter((section) => section.kind !== 'reference').length} learning sections, ${workbook.pages.flatMap((page) => page.tasks).length} task groups. Answers use manual review against the source key.`,
 );

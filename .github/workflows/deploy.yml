@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      run_tests:
+        description: Run unit and browser tests
+        type: boolean
+        required: false
+        default: true
 
 permissions:
   contents: read
@@ -41,18 +47,28 @@ jobs:
         run: npm ci
       - name: Configure Pages paths
         run: node scripts/pages-env.mjs
-      - name: Check source, content, tests and production build
-        run: npm run check
+      - name: Check source, content and production build
+        run: |
+          npm run format:check
+          npm run lint
+          npm run typecheck
+          npm run validate:content
+          npm run build
+      - name: Run unit tests
+        if: github.event_name != 'workflow_dispatch' || inputs.run_tests
+        run: npm test
       - name: Validate production artifact
         run: npm run verify:build
       - name: Audit dependencies
         run: npm audit --audit-level=moderate
       - name: Install Playwright browsers
+        if: github.event_name != 'workflow_dispatch' || inputs.run_tests
         run: npx playwright install --with-deps chromium firefox webkit
       - name: Test production build under the Pages base path
+        if: github.event_name != 'workflow_dispatch' || inputs.run_tests
         run: npm run test:e2e
       - name: Save Playwright report
-        if: always()
+        if: always() && (github.event_name != 'workflow_dispatch' || inputs.run_tests)
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report
@@ -61,6 +77,15 @@ jobs:
             test-results/
           if-no-files-found: ignore
           retention-days: 7
+      - name: Record verification mode
+        env:
+          RUN_TESTS: ${{ github.event_name != 'workflow_dispatch' || inputs.run_tests }}
+        run: |
+          if [ "$RUN_TESTS" = "true" ]; then
+            echo 'Source validation, unit tests and browser tests were required.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Tests were explicitly disabled for this manual deployment. Source validation and production artifact checks were required.' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5

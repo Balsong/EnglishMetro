@@ -41,6 +41,19 @@ assert.ok(
   index.includes(`${base}assets/`),
   'Vite asset URLs do not include the deployment base',
 );
+const workbook = JSON.parse(
+  readFileSync('content/workbook/catalog.json', 'utf8'),
+);
+assert.equal(workbook.pages.length, 98, 'Workbook is incomplete');
+for (const page of workbook.pages)
+  assert.ok(
+    existsSync(join(root, page.image)),
+    `Missing workbook image: ${page.number}`,
+  );
+assert.ok(
+  !sw.includes('workbook/pages/page-'),
+  'Workbook images must be downloaded separately from the app shell',
+);
 let count = 0;
 function inspect(directory) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {

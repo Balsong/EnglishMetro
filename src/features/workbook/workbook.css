@@ -1,0 +1,487 @@
+.workbook-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+.workbook-summary > div {
+  padding: 21px 14px;
+}
+.workbook-summary strong {
+  display: block;
+  font-size: 29px;
+  font-weight: 550;
+  letter-spacing: -1px;
+}
+.workbook-summary span {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.workbook-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin: 28px 0 34px;
+}
+.workbook-filters > label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  min-width: 130px;
+}
+.workbook-filters .workbook-search {
+  flex: 1 1 240px;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 0 14px;
+  min-height: 46px;
+}
+.workbook-search input {
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  min-width: 0;
+  outline-offset: 3px;
+}
+.workbook-filters select,
+.workbook-pagination select {
+  min-height: 46px;
+  padding: 9px 30px 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  background: var(--surface);
+  max-width: 100%;
+}
+.workbook-file {
+  margin-bottom: 38px;
+}
+.workbook-file .section-heading {
+  margin-bottom: 15px;
+}
+.workbook-row > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+.workbook-row h3 {
+  font-size: 17px;
+  font-weight: 550;
+  margin-top: 5px;
+}
+.workbook-row small {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.workbook-row .eyebrow {
+  font-size: 10px;
+}
+.workbook-row-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: auto;
+  gap: 3px;
+  white-space: nowrap;
+}
+.workbook-row-progress strong {
+  font-weight: 550;
+  color: var(--green);
+}
+.workbook-row-progress span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.workbook-download.card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-block: 1px solid var(--line);
+  padding: 24px;
+  margin-block: 30px;
+  background: var(--soft);
+}
+.workbook-download > svg {
+  flex-shrink: 0;
+  color: var(--green);
+}
+.workbook-download h3 {
+  font-size: 18px;
+}
+.workbook-download p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
+.workbook-download .button {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.workbook-references {
+  max-width: 700px;
+  margin-block: 36px;
+}
+.workbook-references h2 {
+  margin-bottom: 14px;
+}
+.workbook-back {
+  margin-bottom: 22px;
+}
+.workbook-reader-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  padding-bottom: 20px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.workbook-pagination {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.workbook-pagination label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.workbook-reader-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 1fr);
+  align-items: start;
+  gap: 28px;
+}
+.workbook-page-panel {
+  position: sticky;
+  top: 24px;
+  min-width: 0;
+}
+.workbook-source {
+  margin: 0;
+  min-width: 0;
+}
+.workbook-source > a {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.workbook-source img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+.workbook-source figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 12px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.workbook-source figcaption a {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  color: var(--green);
+}
+.workbook-image-error {
+  padding: 35px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.workbook-image-error p {
+  color: var(--muted);
+  margin: 14px 0 20px;
+}
+.workbook-transcript {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.workbook-transcript summary {
+  cursor: pointer;
+}
+.workbook-transcript > p {
+  margin-top: 14px;
+}
+.workbook-transcript > div {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 440px;
+  overflow-y: auto;
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+}
+.workbook-answer-panel {
+  min-width: 0;
+}
+.workbook-answer-panel > .section-heading {
+  align-items: flex-start;
+}
+.workbook-answer-panel > p {
+  margin: 14px 0 22px;
+}
+.workbook-task.card {
+  padding: 23px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.workbook-task-done {
+  border-left: 3px solid var(--success) !important;
+}
+.workbook-task-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+}
+.workbook-task-heading h3 {
+  font-size: 16px;
+  font-weight: 550;
+}
+.workbook-task-heading .pill {
+  font-size: 10px;
+}
+.workbook-instruction {
+  margin: 12px 0 18px;
+  line-height: 1.6;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.workbook-task textarea {
+  width: 100%;
+  resize: vertical;
+  font-size: 16px;
+  line-height: 1.65;
+  min-height: 145px;
+  background: var(--soft);
+}
+.workbook-save-status {
+  min-height: 35px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.workbook-save-error {
+  color: var(--danger);
+}
+.workbook-task-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+.workbook-task-actions .button {
+  margin-left: auto;
+  font-size: 12px;
+  padding-inline: 12px;
+}
+.workbook-task-actions .text-button {
+  font-size: 12px;
+}
+.workbook-answer-note {
+  color: var(--muted);
+  padding: 18px 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.workbook-audio-note {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+  padding: 12px;
+  background: var(--beige);
+  margin-bottom: 16px;
+}
+.workbook-audio-note svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.workbook-keys {
+  max-width: 900px;
+  margin-inline: auto;
+}
+.workbook-keys > p {
+  margin: 12px 0 24px;
+}
+.workbook-keys .workbook-source {
+  margin-bottom: 30px;
+}
+.workbook-next {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.workbook-reference-reader {
+  display: block;
+  max-width: 900px;
+  margin-inline: auto;
+}
+.workbook-reference-reader .workbook-page-panel {
+  position: static;
+}
+.workbook-mobile-tabs {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .workbook-reader-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workbook-page-panel {
+    position: static;
+  }
+  .workbook-page-panel .workbook-source {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+  .workbook-answer-panel {
+    max-width: 760px;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 760px) {
+  .workbook-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workbook-summary > div {
+    padding: 16px 8px;
+  }
+  .workbook-summary strong {
+    font-size: 26px;
+  }
+  .workbook-summary span {
+    font-size: 11px;
+  }
+  .workbook-filters {
+    gap: 12px;
+  }
+  .workbook-filters > label {
+    flex: 1;
+    min-width: 115px;
+  }
+  .workbook-filters .workbook-search {
+    flex-basis: 100%;
+  }
+  .workbook-row {
+    flex-wrap: wrap;
+  }
+  .workbook-row h3 {
+    font-size: 17px;
+  }
+  .workbook-row p {
+    font-size: 13px;
+  }
+  .workbook-row-progress {
+    flex-direction: row;
+    gap: 10px;
+    margin-left: 48px;
+    align-items: center;
+  }
+  .workbook-row > svg {
+    margin-left: auto;
+  }
+  .workbook-file .lesson-kind {
+    align-self: flex-start;
+  }
+  .workbook-file .lesson-row.card {
+    padding: 20px 10px;
+    gap: 12px;
+  }
+  .workbook-download.card {
+    flex-wrap: wrap;
+    padding: 20px 16px;
+    gap: 12px;
+  }
+  .workbook-download > div {
+    flex: 1;
+    min-width: 190px;
+  }
+  .workbook-download .button {
+    margin: 8px 0 0;
+    width: 100%;
+    justify-content: center;
+  }
+  .workbook-reader-toolbar {
+    align-items: stretch;
+    gap: 14px;
+    flex-direction: column;
+  }
+  .workbook-pagination {
+    justify-content: space-between;
+  }
+  .workbook-pagination select {
+    min-width: 75px;
+  }
+  .workbook-reader-toolbar > .button {
+    justify-content: center;
+  }
+  .workbook-mobile-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 20px;
+  }
+  .workbook-mobile-tabs button {
+    flex: 1;
+    padding: 13px;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    font-size: 14px;
+  }
+  .workbook-mobile-tabs .active {
+    color: var(--green);
+    border-bottom-color: var(--green);
+  }
+  .workbook-tab-source .workbook-answer-panel,
+  .workbook-tab-answers .workbook-page-panel {
+    display: none;
+  }
+  .workbook-reference-reader .workbook-page-panel {
+    display: block;
+  }
+  .workbook-task.card {
+    padding: 18px;
+  }
+  .workbook-task-actions .text-button {
+    flex-basis: 100%;
+  }
+  .workbook-task-actions .button {
+    margin-left: 0;
+    flex: 1;
+  }
+  .workbook-next {
+    flex-wrap: wrap;
+  }
+  .workbook-next > .button {
+    flex: 1;
+    justify-content: center;
+    white-space: normal;
+  }
+}

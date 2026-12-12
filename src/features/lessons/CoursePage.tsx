@@ -7,7 +7,6 @@ import {
   ChevronRight,
   Clock3,
   Headphones,
-  LockKeyhole,
   MessageCircle,
   PenLine,
   Type,
@@ -39,6 +38,18 @@ export function CoursePage() {
         Предварительная версия: материалы Generated доступны для апробации.
         Независимая языковая рецензия ещё не выполнена.
       </div>
+      <Link to="/workbook" className="workbook-course-link card">
+        <BookOpen size={28} />
+        <div>
+          <span className="eyebrow">РАБОЧАЯ ТЕТРАДЬ · 12 FILES</span>
+          <h2>Весь Workbook — в приложении</h2>
+          <p>
+            36 тем, 6 Practical English, 6 повторений. Исходные задания,
+            иллюстрации, ответы и ключи.
+          </p>
+        </div>
+        <ArrowRight size={22} />
+      </Link>
       <Link className="diagnostic-strip card" to="/lesson/diagnostic">
         <span className="section-icon sage">
           <Check size={23} />
@@ -145,16 +156,20 @@ export function CoursePage() {
           <section className="future-files">
             <h2>Дальше по маршруту</h2>
             <p>
-              Методическая карта готова. Эти Files появятся после разработки и
-              рецензии.
+              Задания Workbook уже доступны для всех Files. Основные микроуроки
+              этих разделов находятся в разработке.
             </p>
             {fileTitles.slice(1).map((title, i) => (
-              <div key={title} className="future-file">
+              <Link
+                to={`/workbook?file=${i + 2}`}
+                key={title}
+                className="future-file"
+              >
                 <span>{String(i + 2).padStart(2, '0')}</span>
                 <strong>{title}</strong>
-                <Pill>В планах</Pill>
-                <LockKeyhole size={15} />
-              </div>
+                <Pill>Открыть Workbook</Pill>
+                <ChevronRight size={15} />
+              </Link>
             ))}
           </section>
         </div>

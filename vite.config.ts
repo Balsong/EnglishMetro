@@ -71,8 +71,16 @@ export default defineConfig(({ mode }) => {
           ],
           navigateFallback: 'index.html',
           cleanupOutdatedCaches: true,
-          globIgnores: ['packs/**'],
+          globIgnores: ['packs/**', 'workbook/**'],
           runtimeCaching: [
+            {
+              urlPattern: /\/workbook\/pages\/page-\d{3}\.webp$/,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'metro-workbook-v1',
+                cacheableResponse: { statuses: [200] },
+              },
+            },
             {
               urlPattern: /\/packs\/.*\.json$/,
               handler: 'CacheFirst',

@@ -90,6 +90,25 @@ export function OfflinePage() {
         <Pill tone={ready ? 'green' : ''}>{ready ? 'Готово' : 'Ожидание'}</Pill>
       </div>
       <div className="download-list">
+        <article className="card download-card">
+          <div className="section-icon sage">
+            <ArrowDownToLine size={25} />
+          </div>
+          <div className="download-info">
+            <h3>Workbook · все 12 Files</h3>
+            <p>
+              98 страниц с иллюстрациями и ключами. Загрузка и состояние кеша —
+              в разделе Workbook.
+            </p>
+            <small>
+              Страницы сохраняются при просмотре; всю тетрадь можно скачать
+              заранее.
+            </small>
+          </div>
+          <ActionLink to="/workbook" secondary>
+            Открыть
+          </ActionLink>
+        </article>
         {packs.map((p) => (
           <article className="card download-card" key={p.id}>
             <div className="section-icon sage">

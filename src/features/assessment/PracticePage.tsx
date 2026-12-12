@@ -11,6 +11,14 @@ import { Link } from 'react-router-dom';
 import { PageHeading, Pill } from '../../components/ui';
 const modes = [
   {
+    title: 'Workbook',
+    text: 'Все 36 тем, Practical English и повторения. Исходные задания, ваши ответы и ключи для самопроверки.',
+    icon: BookOpen,
+    to: '/workbook',
+    tone: 'sage',
+    badge: '12 Files',
+  },
+  {
     title: 'Metro Mode',
     text: 'Без микрофона и лишнего ввода. Уроки, которые удобно проходить в дороге.',
     icon: TrainFront,

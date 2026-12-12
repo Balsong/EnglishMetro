@@ -146,6 +146,15 @@ export function HomePage() {
               </Link>
             </div>
           </section>
+          <Link to="/workbook" className="workbook-home-link card">
+            <BookOpen size={25} />
+            <div>
+              <span className="eyebrow">WORKBOOK · 12 FILES</span>
+              <h3>Практика по всей тетради</h3>
+              <p>98 страниц, задания и ключи. Ответы остаются на устройстве.</p>
+            </div>
+            <ChevronRight size={20} />
+          </Link>
           <section className="home-course">
             <div className="section-heading">
               <div>
