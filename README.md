@@ -64,4 +64,4 @@ Files 2–12, полный Sound Bank, межмодульные экзамены
 
 Прогресс может быть очищен браузером; экспортируйте копии. Safari, PWA и Telegram WebView могут иметь раздельные хранилища. Проект не связан с Oxford University Press; исходный учебник и закрытые материалы не входят в сборку и git. Pre-intermediate сам по себе не гарантирует B2.
 
-Репозиторий: [Balsong/EnglishMetro](https://github.com/Balsong/EnglishMetro). Приложение ещё не опубликовано. GitHub Pages deploy по умолчанию отключён до разрешения владельца.
+Репозиторий: [Balsong/EnglishMetro](https://github.com/Balsong/EnglishMetro). Автоматическая публикация из `main` настроена в `.github/workflows/deploy.yml`. Адрес Pages: https://balsong.github.io/EnglishMetro/. Подробности и повторение production-проверок — [DEPLOYMENT.md](DEPLOYMENT.md).

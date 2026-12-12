@@ -2,6 +2,9 @@ import { defineConfig, devices } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 const firefoxData = resolve('private/firefox-test-home');
+const basePath = process.env.VITE_BASE_PATH || '/';
+const port = Number(process.env.PLAYWRIGHT_PORT || 4173);
+const baseURL = `http://127.0.0.1:${port}${basePath}`;
 if (process.platform === 'darwin') mkdirSync(firefoxData, { recursive: true });
 export default defineConfig({
   testDir: './tests/e2e',
@@ -11,7 +14,7 @@ export default defineConfig({
   expect: { timeout: 8000 },
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
@@ -47,8 +50,8 @@ export default defineConfig({
     { name: 'mobile-webkit', use: { ...devices['iPhone 13'] } },
   ],
   webServer: {
-    command: 'npm run preview -- --port 4173 --strictPort',
-    url: 'http://127.0.0.1:4173',
+    command: `npm run preview -- --port ${port} --strictPort --bypass-lock`,
+    url: baseURL,
     reuseExistingServer: !process.env.CI,
   },
 });

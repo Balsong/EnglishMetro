@@ -5,7 +5,7 @@ test('every File 1 micro lesson can be completed through its UI', async ({
 }) => {
   test.setTimeout(120000);
   for (const lesson of coreLessons) {
-    await page.goto(`/#/lesson/${lesson.id}`);
+    await page.goto(`./#/lesson/${lesson.id}`);
     for (let i = 0; i < lesson.exercises.length; i++) {
       const e = lesson.exercises[i];
       await expect(
@@ -75,6 +75,6 @@ test('every File 1 micro lesson can be completed through its UI', async ({
       page.getByRole('heading', { name: 'Урок завершён' }),
     ).toBeVisible();
   }
-  await page.goto('/#/course');
+  await page.goto('./#/course');
   await expect(page.getByText('15 / 15', { exact: true })).toBeVisible();
 });

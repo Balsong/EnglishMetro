@@ -8,12 +8,13 @@
 
 ```sh
 npm run check
+VITE_BASE_PATH=/EnglishMetro/ npm run verify:build
 npm audit --audit-level=moderate
 npx playwright install chromium firefox webkit
 npm run test:e2e
 ```
 
-Финальный E2E: **54 passed, 6 skipped**, ошибок нет (60 сценариев, около 1,7 минуты). Проверены Chromium 160, Firefox 162 и WebKit 27.2: desktop и мобильная эмуляция Chromium / WebKit. Четыре пропуска — один и тот же тест обновления service worker, который выполняется только в desktop Chromium; ещё два — офлайн-сценарий WebKit, не заменяющий проверку настоящего iOS PWA. Полное прохождение всех 15 микроуроков проверено во всех пяти проектах. Проверены открытие справки, Escape и возврат фокуса после закрытия, включая Safari / WebKit.
+Финальный E2E для сборки с `VITE_BASE_PATH=/EnglishMetro/` и `PLAYWRIGHT_PORT=4180`: **59 passed, 6 skipped**, ошибок нет (65 сценариев). Проверены Chromium 160, Firefox 162 и WebKit 27.2: desktop и мобильная эмуляция Chromium / WebKit. Четыре пропуска — один и тот же тест обновления service worker, который выполняется только в desktop Chromium; ещё два — офлайн-сценарий WebKit, не заменяющий проверку настоящего iOS PWA. Полное прохождение всех 15 микроуроков проверено во всех пяти проектах. Проверены открытие справки, Escape и возврат фокуса после закрытия, включая Safari / WebKit.
 
 Unit: нормализация и проверка ответов, несколько ответов / пары / порядок, neutral score открытых задач, Zod и ссылочная целостность, SM-2, локальные рекомендации, Telegram params, атомарное сохранение, две вкладки, резервное копирование, импорт словаря.
 
@@ -61,9 +62,9 @@ E2E: навигация, диагностика, сохранение и reload,
 
 ## GitHub Pages и артефакт
 
-Локальная production-сборка с `VITE_BASE_PATH=/EnglishMetro/` проверена в Chromium: прямая ссылка `/#/lesson/1a_grammar`, manifest start_url / scope `/EnglishMetro/`, service worker в том же scope, офлайн reload. Скрипт воспроизведения — `scripts/verify-pages.mjs`; ему нужна отдельная сборка `private/pages-build` и preview на 4174 с тем же base.
+`npm run check` успешно выполнен с `VITE_BASE_PATH=/EnglishMetro/`. `npm run verify:build` подтвердил пути файлов, manifest start_url / scope `/EnglishMetro/`, наличие шрифта в precache и отсутствие приватных материалов / токенов. Новый E2E в пяти браузерных проектах проверяет прямую ссылку `#/lesson/1a_grammar` после reload, загрузку manifest и иконок, локальный Golos Text и отсутствие ошибок JS / HTTP. Тесты прогресса, офлайн и смены service worker выполняются с тем же префиксом.
 
-В production-артефакте нет PDF и изображений учебника. Предварительный кеш оболочки — около 916 КиБ (без сжатия), основной JS разделён на chunks. Удалённый pipeline и GitHub Pages ещё не запускались.
+В production-артефакте нет PDF и изображений учебника. Предварительный кеш оболочки — около 917 КиБ (без сжатия), основной JS разделён на chunks. Удалённый pipeline выполняет те же проверки перед публикацией. Конкретный commit, результаты jobs и URL deployment доступны в [GitHub Actions](https://github.com/Balsong/EnglishMetro/actions/workflows/deploy.yml). Адрес приложения: https://balsong.github.io/EnglishMetro/.
 
 ## Язык
 

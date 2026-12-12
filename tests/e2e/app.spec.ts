@@ -4,7 +4,7 @@ test('dashboard, navigation and responsive layout', async ({
 }, testInfo) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto('/');
+  await page.goto('./');
   await expect(page.getByRole('heading', { name: 'Сегодня' })).toBeVisible();
   await page.screenshot({
     path: `test-results/${testInfo.project.name}-home.png`,
@@ -24,7 +24,7 @@ test('dashboard, navigation and responsive layout', async ({
 test('checks answers, explains mistakes and resumes on reload', async ({
   page,
 }) => {
-  await page.goto('/#/lesson/1a_vocabulary');
+  await page.goto('./#/lesson/1a_vocabulary');
   await page
     .getByRole('button', { name: 'What are you doing?', exact: false })
     .click();
@@ -46,7 +46,7 @@ test('checks answers, explains mistakes and resumes on reload', async ({
 test('completes diagnostic and recommends Foundation honestly', async ({
   page,
 }) => {
-  await page.goto('/#/lesson/diagnostic');
+  await page.goto('./#/lesson/diagnostic');
   for (let i = 0; i < 10; i++) {
     if (i === 3) {
       for (const token of ['Where', 'do', 'you', 'live'])
@@ -77,7 +77,7 @@ test('completes diagnostic and recommends Foundation honestly', async ({
 test('personal dictionary, favorite and spaced repetition persist', async ({
   page,
 }) => {
-  await page.goto('/#/vocabulary');
+  await page.goto('./#/vocabulary');
   await page.getByLabel('Поиск слов').fill('commute');
   await page
     .getByRole('button', { name: 'Добавить в мой словарь', exact: true })
@@ -87,7 +87,7 @@ test('personal dictionary, favorite and spaced repetition persist', async ({
   await expect(
     page.getByRole('heading', { name: 'commute', exact: true }),
   ).toBeVisible();
-  await page.goto('/#/review');
+  await page.goto('./#/review');
   await page.getByRole('button', { name: 'Показать значение' }).click();
   await expect(
     page.getByRole('heading', { name: 'ездить на работу' }),
@@ -107,12 +107,12 @@ test('personal dictionary, favorite and spaced repetition persist', async ({
 test('backup export/import and invalid file preserve data', async ({
   page,
 }) => {
-  await page.goto('/#/vocabulary');
+  await page.goto('./#/vocabulary');
   await page
     .getByRole('button', { name: 'Добавить в мой словарь', exact: true })
     .first()
     .click();
-  await page.goto('/#/profile');
+  await page.goto('./#/profile');
   const downloadPromise = page.waitForEvent('download');
   await page
     .getByRole('button', { name: 'Экспортировать', exact: true })
@@ -137,11 +137,11 @@ test('backup export/import and invalid file preserve data', async ({
   await expect(page.getByRole('status')).toContainText('Прогресс восстановлен');
 });
 test('theme and quick session selection work', async ({ page }) => {
-  await page.goto('/#/profile');
+  await page.goto('./#/profile');
   await page.getByRole('button', { name: 'Тёмная', exact: true }).click();
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.goto('/');
+  await page.goto('./');
   await page.getByRole('button', { name: '3 мин', exact: true }).click();
   await page.getByRole('link', { name: 'Начать занятие' }).click();
   await expect(
@@ -162,12 +162,12 @@ test('offline package, reload and lesson persistence without network', async ({
     browserName === 'webkit',
     'Playwright WebKit service workers differ from iOS; real-device checklist covers PWA.',
   );
-  await page.goto('/');
+  await page.goto('./');
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });
   await page.reload();
-  await page.goto('/#/offline');
+  await page.goto('./#/offline');
   await expect(
     page.getByRole('heading', { name: 'Приложение готово к работе без сети' }),
   ).toBeVisible();
@@ -181,7 +181,7 @@ test('offline package, reload and lesson persistence without network', async ({
   await expect(
     page.getByRole('heading', { name: 'Офлайн-материалы' }),
   ).toBeVisible();
-  await page.goto('/#/lesson/1a_vocabulary');
+  await page.goto('./#/lesson/1a_vocabulary');
   await page
     .getByRole('button', { name: 'What do you do?', exact: false })
     .click();
@@ -197,11 +197,11 @@ test('offline package, reload and lesson persistence without network', async ({
 test('correcting the last queued mistake keeps feedback visible', async ({
   page,
 }) => {
-  await page.goto('/#/lesson/1a_vocabulary');
+  await page.goto('./#/lesson/1a_vocabulary');
   await page.locator('.answer-option').first().click();
   await page.getByRole('button', { name: 'Проверить ответ' }).click();
   await expect(page.getByText('Пока неверно')).toBeVisible();
-  await page.goto('/#/errors');
+  await page.goto('./#/errors');
   await page
     .getByRole('button', { name: 'What do you do?', exact: false })
     .click();
@@ -211,14 +211,14 @@ test('correcting the last queued mistake keeps feedback visible', async ({
   await expect(
     page.getByRole('heading', { name: 'Урок завершён' }),
   ).toBeVisible();
-  await page.goto('/');
-  await page.goto('/#/errors');
+  await page.goto('./');
+  await page.goto('./#/errors');
   await expect(
     page.getByRole('heading', { name: 'Пока нет ошибок на повторение' }),
   ).toBeVisible();
 });
 test('custom word and dictionary import are usable', async ({ page }) => {
-  await page.goto('/#/vocabulary');
+  await page.goto('./#/vocabulary');
   await page
     .getByRole('button', { name: 'Добавить слово', exact: true })
     .click();
@@ -239,7 +239,7 @@ test('custom word and dictionary import are usable', async ({ page }) => {
   await expect(
     page.getByRole('heading', { name: 'deploy', exact: true }),
   ).toBeVisible();
-  await page.goto('/#/profile');
+  await page.goto('./#/profile');
   const word = {
     id: 'my_word',
     word: 'server',
@@ -259,7 +259,7 @@ test('custom word and dictionary import are usable', async ({ page }) => {
     buffer: Buffer.from(JSON.stringify({ version: 1, words: [word] })),
   });
   await expect(page.getByRole('status')).toContainText('Добавлено слов: 1');
-  await page.goto('/#/vocabulary');
+  await page.goto('./#/vocabulary');
   await page.getByRole('button', { name: 'Мои слова', exact: false }).click();
   await expect(
     page.getByRole('heading', { name: 'server', exact: true }),
@@ -269,7 +269,7 @@ test('custom word and dictionary import are usable', async ({ page }) => {
 test('help dialog supports keyboard dismissal and returns focus', async ({
   page,
 }, info) => {
-  await page.goto('/');
+  await page.goto('./');
   if (info.project.name.startsWith('mobile'))
     await page
       .getByRole('button', { name: 'Открыть меню', exact: true })

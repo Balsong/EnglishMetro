@@ -7,7 +7,7 @@ test('service worker update waits for approval and preserves saved progress', as
     info.project.name !== 'chromium',
     'One isolated production SW mutation; shared preview uses a single worker.',
   );
-  await page.goto('/#/lesson/1a_vocabulary');
+  await page.goto('./#/lesson/1a_vocabulary');
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
   });

@@ -53,7 +53,7 @@ VITE_BASE_PATH=/EnglishMetro/
 4. Для Main Mini App используйте `https://t.me/BOT_USERNAME?startapp=lesson_1a_grammar`. Для именованного приложения: `https://t.me/BOT_USERNAME/SHORT_NAME?startapp=lesson_1a_grammar`.
 5. Откройте ссылку из Telegram и проверьте тему, safe area, нативную кнопку назад и переход к уроку. Реальные клиенты пока не проверены.
 
-Настройка URL на GitHub Pages не выполнялась автоматически. Для развёртывания нужны разрешение владельца и настройки репозитория: DEPLOYMENT.md. При сборке в GitHub Actions публичные `VITE_TELEGRAM_*` и `VITE_APP_URL` берутся из repository variables; локальный `.env.local` на GitHub не загружается.
+Адрес GitHub Pages: `https://balsong.github.io/EnglishMetro/`. Автоматическая публикация из main настроена с разрешения владельца: DEPLOYMENT.md. Этот URL нужно указать в BotFather самостоятельно. При сборке в GitHub Actions публичные `VITE_TELEGRAM_*` и `VITE_APP_URL` берутся из repository variables; локальный `.env.local` на GitHub не загружается.
 
 ## Адаптер и доверие
 
